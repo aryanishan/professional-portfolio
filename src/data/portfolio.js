@@ -24,7 +24,7 @@ export const nav = [
 
 // ─── Stats ──────────────────────────────────────────────────────────────────
 export const stats = [
-  { value: '3', label: 'Projects' },
+  { value: '6', label: 'Projects' },
   { value: '2', label: 'Certifications' },
   { value: '1000+', label: 'Problems Solved' },
 ];
@@ -216,6 +216,181 @@ export const projects = [
     liveUrl: 'https://spam-message-detector-l7vv.onrender.com',
     date: "Jul '25",
   },
+  {
+    id: 'hackforge',
+    slug: 'hackforge',
+    title: 'HackForge',
+    category: 'Full Stack',
+    tagline: 'A full-stack hackathon management and collaboration platform.',
+    description:
+      'A full-stack hackathon management platform enabling organizers to create and organize hackathons while participants register, collaborate, and track event-related activities.',
+    thumbnail: '/hackforge-1.png',
+    screenshots: [],
+    technologies: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Tailwind CSS', 'Jenkins', 'Docker', 'AWS EC2'],
+    distribution: [
+      { name: 'React.js / Tailwind CSS', value: 30, color: '#0D3B2E' },
+      { name: 'Node.js / Express.js', value: 25, color: '#2C2C28' },
+      { name: 'MongoDB', value: 20, color: '#6B8E7B' },
+      { name: 'Docker / Jenkins', value: 15, color: '#A8C4B4' },
+      { name: 'AWS EC2', value: 10, color: '#D4E5DC' },
+    ],
+    overview:
+      'Developed a full-stack hackathon management platform that enables organizers to create, manage, and organize hackathons, while allowing participants to register, collaborate, and track event-related activities.',
+    problem:
+      'Organizers and participants need a unified platform to coordinate hackathon schedules, registrations, team collaboration, and event updates without relying on scattered tools.',
+    solution:
+      'Implemented backend REST APIs with Node.js, Express.js, and MongoDB for authentication, hackathon details, and registrations, and integrated Jenkins CI/CD automation, Docker containerization, and AWS EC2 deployment.',
+    features: [
+      'Organizer tools to create, manage, and organize hackathons',
+      'Participant registration, collaboration, and event activity tracking',
+      'Backend REST APIs built with Node.js, Express.js, and MongoDB for authentication and platform data',
+      'CI/CD build automation using Jenkins',
+      'Containerized deployment workflow with Docker and AWS EC2',
+    ],
+    techStack: {
+      Frontend: ['React.js', 'Tailwind CSS'],
+      Backend: ['Node.js', 'Express.js', 'REST APIs'],
+      Database: ['MongoDB'],
+      'DevOps / Infrastructure': ['Jenkins', 'Docker', 'AWS EC2'],
+    },
+    architecture: [
+      'React.js & Tailwind CSS client',
+      'Node.js & Express REST API',
+      'MongoDB database',
+      'Jenkins CI/CD pipeline',
+      'Docker container on AWS EC2',
+    ],
+    challenges: [
+      'Managing user authentication, hackathon details, and registration state cleanly across REST APIs',
+      'Automating builds and containerized deployment using Jenkins, Docker, and AWS EC2',
+    ],
+    learnings: [
+      'Full-stack MERN development for event management workflows',
+      'Integrating Jenkins CI/CD automation, Docker containerization, and AWS EC2 hosting',
+    ],
+    githubUrl: 'https://github.com/aryanishan',
+    liveUrl: '',
+    date: '',
+  },
+  {
+    id: 'creator-connect',
+    slug: 'creator-connect',
+    title: 'Creator Connect',
+    category: 'Full Stack',
+    tagline: 'A full-stack collaboration platform connecting content creators and brands.',
+    description:
+      'A full-stack creator collaboration platform connecting content creators with brands and other creators for collaborations, partnerships, and promotional opportunities.',
+    thumbnail: '/creator-connect-1.png',
+    screenshots: [
+      '/creator-connect-1.png',
+      '/creator-connect-2.png',
+      '/creator-connect-3.png',
+      '/creator-connect-4.png',
+      '/creator-connect-5.png',
+      '/creator-connect-6.png',
+      '/creator-connect-7.png',
+    ],
+    technologies: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Tailwind CSS'],
+    distribution: [
+      { name: 'React.js', value: 30, color: '#0D3B2E' },
+      { name: 'Node.js', value: 25, color: '#2C2C28' },
+      { name: 'Express.js', value: 18, color: '#6B8E7B' },
+      { name: 'MongoDB', value: 15, color: '#A8C4B4' },
+      { name: 'Tailwind CSS', value: 12, color: '#D4E5DC' },
+    ],
+    overview:
+      'Developed a full-stack creator collaboration platform connecting content creators with brands and other creators for collaborations, partnerships, and promotional opportunities.',
+    problem:
+      'Content creators and brands struggle to discover compatible partners and manage collaboration requests through unstructured social media messaging.',
+    solution:
+      'Implemented RESTful APIs using Node.js, Express.js, and MongoDB alongside a responsive React.js and Tailwind CSS interface for discovering creators and managing collaboration activities.',
+    features: [
+      'Creator and brand discovery for partnerships and promotional opportunities',
+      'RESTful APIs using Node.js, Express.js, and MongoDB for profiles and collaboration requests',
+      'Platform interaction management for ongoing partnerships',
+      'Responsive React.js UI built with reusable components and Tailwind CSS',
+    ],
+    techStack: {
+      Frontend: ['React.js', 'Tailwind CSS'],
+      Backend: ['Node.js', 'Express.js', 'REST APIs'],
+      Database: ['MongoDB'],
+    },
+    architecture: [
+      'React.js & Tailwind CSS frontend',
+      'Node.js & Express REST API',
+      'MongoDB profiles & collaboration requests',
+    ],
+    challenges: [
+      'Structuring RESTful APIs and MongoDB collections for user profiles, creator data, and collaboration requests',
+      'Building reusable React components for intuitive creator discovery and collaboration workflows',
+    ],
+    learnings: [
+      'Designing full-stack MERN applications around collaborative marketplace flows',
+      'Crafting responsive UIs with reusable React.js components and Tailwind CSS',
+    ],
+    githubUrl: 'https://github.com/aryanishan/creator-connect',
+    liveUrl: '',
+    date: '',
+  },
+  {
+    id: 'travel-companion',
+    slug: 'travel-companion',
+    title: 'Travel Companion',
+    category: 'Full Stack',
+    tagline: 'A centralized full-stack travel planning and destination explorer application.',
+    description:
+      'A full-stack travel planning application that helps users explore destinations, organize trips, and manage travel-related information through a centralized platform.',
+    thumbnail: '/travel-companion-1.png',
+    screenshots: [
+      '/travel-companion-1.png',
+      '/travel-companion-2.png',
+      '/travel-companion-3.png',
+      '/travel-companion-4.png',
+      '/travel-companion-5.png',
+      '/travel-companion-6.png',
+    ],
+    technologies: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Tailwind CSS'],
+    distribution: [
+      { name: 'React.js', value: 30, color: '#0D3B2E' },
+      { name: 'Node.js', value: 25, color: '#2C2C28' },
+      { name: 'Express.js', value: 18, color: '#6B8E7B' },
+      { name: 'MongoDB', value: 15, color: '#A8C4B4' },
+      { name: 'Tailwind CSS', value: 12, color: '#D4E5DC' },
+    ],
+    overview:
+      'Developed a full-stack travel planning application that helps users explore destinations, organize trips, and manage travel-related information through a centralized platform.',
+    problem:
+      'Travelers often keep destination research, itineraries, and trip notes fragmented across different apps while planning trips.',
+    solution:
+      'Implemented backend services and REST APIs using Node.js, Express.js, and MongoDB combined with a responsive React.js and Tailwind CSS interface for exploring destinations and organizing travel plans.',
+    features: [
+      'Destination exploration and centralized travel information management',
+      'Trip creation and organization workflows',
+      'Backend services and REST APIs with Node.js, Express.js, and MongoDB',
+      'Responsive React.js frontend with reusable components and Tailwind CSS',
+    ],
+    techStack: {
+      Frontend: ['React.js', 'Tailwind CSS'],
+      Backend: ['Node.js', 'Express.js', 'REST APIs'],
+      Database: ['MongoDB'],
+    },
+    architecture: [
+      'React.js & Tailwind CSS frontend',
+      'Node.js & Express REST API',
+      'MongoDB user, destination & trip data',
+    ],
+    challenges: [
+      'Coordinating user data, destination information, and trip management across backend REST services',
+      'Designing an interactive, responsive frontend experience with reusable React components',
+    ],
+    learnings: [
+      'Centralized full-stack trip and destination management with MERN',
+      'Building interactive travel-planning interfaces with React.js and Tailwind CSS',
+    ],
+    githubUrl: 'https://github.com/aryanishan/Travel-Companion-Project',
+    liveUrl: 'https://travel-companion-project-1.onrender.com',
+    date: '',
+  },
 ];
 
 // ─── Certifications ─────────────────────────────────────────────────────────
@@ -351,6 +526,9 @@ export const skills = [
     usages: [
       usage('algonotes', 'Developed interactive UI components with React 19 for the DSA learning interface and code editor.'),
       usage('skill-gap-analyzer', 'Built the career readiness dashboard with React 18 components, state management, and routing.'),
+      usage('hackforge', 'Built interactive organizer and participant dashboards for creating and tracking hackathons.'),
+      usage('creator-connect', 'Built a responsive interface with reusable components for discovering creators and managing collaborations.'),
+      usage('travel-companion', 'Designed an interactive frontend for exploring destinations and organizing travel plans.'),
     ],
   },
   {
@@ -376,6 +554,9 @@ export const skills = [
     usages: [
       usage('algonotes', 'Styled the entire platform with Tailwind CSS including dark mode support.'),
       usage('skill-gap-analyzer', 'Styled the dashboard interface with Tailwind CSS utility classes.'),
+      usage('hackforge', 'Styled the hackathon management and participant collaboration UI.'),
+      usage('creator-connect', 'Styled reusable UI components for responsive creator discovery and collaboration views.'),
+      usage('travel-companion', 'Styled the responsive destination explorer and trip planning interface.'),
     ],
   },
   {
@@ -415,6 +596,9 @@ export const skills = [
     usages: [
       usage('algonotes', 'Built the decoupled REST API backend with Node.js and Express.'),
       usage('skill-gap-analyzer', 'Built the backend evaluation engine and API services.'),
+      usage('hackforge', 'Powered backend services handling authentication, hackathons, and registrations.'),
+      usage('creator-connect', 'Built server-side APIs managing creator profiles, requests, and interactions.'),
+      usage('travel-companion', 'Implemented backend services for user data, destinations, and trip management.'),
     ],
   },
   {
@@ -428,6 +612,9 @@ export const skills = [
     usages: [
       usage('algonotes', 'Engineered Express.js REST API with Zod validation, rate limiting, and JWT authentication.'),
       usage('skill-gap-analyzer', 'Developed Express.js REST APIs with Express Validator and JWT authentication.'),
+      usage('hackforge', 'Built REST API routes for hackathon management, authentication, and participant tracking.'),
+      usage('creator-connect', 'Created RESTful API endpoints for user profiles, creator details, and collaboration requests.'),
+      usage('travel-companion', 'Implemented REST API routes handling destinations, user data, and trip organization.'),
     ],
   },
   {
@@ -462,6 +649,9 @@ export const skills = [
       usage('algonotes', 'Designed RESTful API endpoints for authentication, problems, submissions, and progress.'),
       usage('skill-gap-analyzer', 'Built RESTful endpoints for career paths, skill assessments, and recommendations.'),
       usage('spam-sms-detector', 'Developed Flask REST API for real-time prediction serving.'),
+      usage('hackforge', 'Designed REST APIs managing authentication, hackathon details, registrations, and platform data.'),
+      usage('creator-connect', 'Built RESTful APIs connecting creators and brands across profiles and partnership requests.'),
+      usage('travel-companion', 'Implemented REST APIs supporting destination browsing and centralized trip planning.'),
     ],
   },
 
@@ -488,6 +678,9 @@ export const skills = [
     concepts: ['Documents', 'Collections', 'Aggregation', 'Mongoose ODM', 'Indexing'],
     usages: [
       usage('skill-gap-analyzer', 'Stored career tracks, user assessments, skill data, and progress history.'),
+      usage('hackforge', 'Stored user accounts, hackathon details, participant registrations, and event data.'),
+      usage('creator-connect', 'Managed creator profiles, brand partnerships, and collaboration request records.'),
+      usage('travel-companion', 'Persisted user data, destination information, and trip plans.'),
     ],
   },
   {
@@ -572,6 +765,19 @@ export const skills = [
     concepts: ['Containers', 'Images', 'Docker Compose', 'Volumes', 'Networking', 'Multi-stage builds'],
     usages: [
       usage('algonotes', 'Containerized the full stack (PostgreSQL, backend, frontend, Nginx) with Docker Compose for one-command deployment.'),
+      usage('hackforge', 'Containerized the hackathon platform for automated CI/CD deployment to AWS EC2.'),
+    ],
+  },
+  {
+    slug: 'jenkins',
+    name: 'Jenkins',
+    icon: 'SiJenkins',
+    iconColor: '#D24939',
+    category: 'Cloud & DevOps',
+    description: 'Open-source automation server used to build, test, and deploy applications through CI/CD pipelines.',
+    concepts: ['CI/CD pipelines', 'Build automation', 'Webhooks', 'Deployment stages'],
+    usages: [
+      usage('hackforge', 'Configured Jenkins pipelines for automated CI/CD builds and Docker deployments to AWS EC2.'),
     ],
   },
   {
@@ -632,7 +838,9 @@ export const skills = [
     category: 'Cloud & DevOps',
     description: 'Amazon Web Services cloud platform for deploying, scaling, and managing applications (hands-on / coursework).',
     concepts: ['EC2', 'S3', 'IAM', 'RDS', 'Lambda', 'CloudFormation'],
-    usages: [],
+    usages: [
+      usage('hackforge', 'Deployed containerized application services on AWS EC2 via Jenkins CI/CD workflows.'),
+    ],
   },
 
   // ═══ Computer Science Fundamentals ═══
