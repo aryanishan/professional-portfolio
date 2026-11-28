@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
-  Github, Linkedin, Mail, Menu, Moon, Sun, X, Download,
+  Github, Linkedin, Mail, Menu, Moon, Sun, X, Download, Eye,
 } from 'lucide-react';
 import { profile, nav } from '../data/portfolio';
 
@@ -34,9 +34,21 @@ export default function Navbar() {
               {label}
             </Link>
           ))}
-          <a className="button resume mobile-resume" href={profile.resume} download>
-            <Download size={14} /> Resume
-          </a>
+          <div className="resume-actions mobile-resume">
+            <a className="button resume" href={profile.resume} download>
+              <Download size={14} /> Resume
+            </a>
+            <a
+              className="button button--secondary resume-view"
+              href={profile.resume}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View CV"
+              title="View CV"
+            >
+              <Eye size={15} /> View CV
+            </a>
+          </div>
         </nav>
 
         <button
@@ -47,9 +59,21 @@ export default function Navbar() {
           {theme === 'light' ? <Moon size={17} /> : <Sun size={17} />}
         </button>
 
-        <a className="button resume desktop-resume" href={profile.resume} download>
-          <Download size={14} /> Resume
-        </a>
+        <div className="resume-actions desktop-resume">
+          <a className="button resume" href={profile.resume} download>
+            <Download size={14} /> Resume
+          </a>
+          <a
+            className="button button--secondary resume-view"
+            href={profile.resume}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="View CV"
+            title="View CV"
+          >
+            <Eye size={15} />
+          </a>
+        </div>
 
         <button className="menu" aria-label="Toggle navigation" onClick={() => setOpen(!open)}>
           {open ? <X /> : <Menu />}
