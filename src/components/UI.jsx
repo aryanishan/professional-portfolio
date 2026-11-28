@@ -1,8 +1,28 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronRight, ArrowRight } from 'lucide-react';
 import ScrollReveal from './ScrollReveal';
 
 /* ── Reusable UI atoms ─────────────────────────────────────────────────────── */
+
+export function ProjectImage({ src, alt, title, category, loading, variant = 'card' }) {
+  const [imgError, setImgError] = useState(false);
+
+  useEffect(() => {
+    setImgError(false);
+  }, [src]);
+
+  if (!src || imgError) {
+    return (
+      <div className={`image-fallback image-fallback--${variant}`} role="img" aria-label={alt || title}>
+        {category && <span>{category}</span>}
+        <strong>{title}</strong>
+      </div>
+    );
+  }
+
+  return <img src={src} alt={alt} loading={loading} onError={() => setImgError(true)} />;
+}
 
 export function Tag({ children }) {
   return <span className="tag">{children}</span>;
@@ -45,7 +65,14 @@ export function ProjectCard({ item }) {
   return (
     <ScrollReveal>
       <article className="card project-card">
-        <img src={item.thumbnail} alt={`${item.title} preview`} loading="lazy" />
+        <ProjectImage
+          src={item.thumbnail}
+          alt={`${item.title} preview`}
+          title={item.title}
+          category={item.category}
+          loading="lazy"
+          variant="card"
+        />
         <div className="card-content">
           <Eyebrow>{item.category}</Eyebrow>
           <h3>{item.title}</h3>
