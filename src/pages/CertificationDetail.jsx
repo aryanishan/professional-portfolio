@@ -1,7 +1,7 @@
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, ExternalLink } from 'lucide-react';
 import { certifications, getProject } from '../data/portfolio';
-import { Tag, Eyebrow, CheckList } from '../components/UI';
+import { Tag, Eyebrow, CheckList, ProjectImage } from '../components/UI';
 import ScrollReveal from '../components/ScrollReveal';
 import Seo from '../components/Seo';
 
@@ -78,7 +78,7 @@ export default function CertificationDetail() {
             <div className="usage-list">
               {relatedProjects.map((p) => (
                 <Link to={`/projects/${p.slug}`} key={p.slug} className="usage-item">
-                  <img src={p.thumbnail} alt="" />
+                  <ProjectImage src={p.thumbnail} alt="" title={p.title} variant="thumb" />
                   <div>
                     <Eyebrow>{p.title}</Eyebrow>
                     <p>{p.tagline}</p>
