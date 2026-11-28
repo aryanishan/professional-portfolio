@@ -4,7 +4,7 @@ import {
   SiNodedotjs, SiExpress, SiDjango, SiFastapi, SiOpenapiinitiative,
   SiPostgresql, SiMongodb, SiMysql, SiRedis, SiPrisma,
   SiScikitlearn, SiPandas,
-  SiDocker, SiNginx, SiGit, SiGithub, SiLinux,
+  SiDocker, SiJenkins, SiNginx, SiGit, SiGithub, SiLinux,
   SiLeetcode,
 } from 'react-icons/si';
 import { Code2, BarChart3, BrainCircuit, Cloud, Database, Zap } from 'lucide-react';
@@ -15,7 +15,7 @@ const iconMap = {
   SiNodedotjs, SiExpress, SiDjango, SiFastapi, SiOpenapiinitiative,
   SiPostgresql, SiMongodb, SiMysql, SiRedis, SiPrisma,
   SiScikitlearn, SiPandas,
-  SiDocker, SiNginx, SiGit, SiGithub, SiLinux,
+  SiDocker, SiJenkins, SiNginx, SiGit, SiGithub, SiLinux,
   SiLeetcode,
   // Lucide fallbacks
   BarChart3, BrainCircuit, Cloud, Database, Zap,
