@@ -5,7 +5,7 @@ import {
 } from 'lucide-react';
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer, Legend } from 'recharts';
 import { projects, getSkillsForProject } from '../data/portfolio';
-import { Tag, Eyebrow, CheckList } from '../components/UI';
+import { Tag, Eyebrow, CheckList, ProjectImage } from '../components/UI';
 import SkillIcon from '../components/SkillIcon';
 import ScrollReveal from '../components/ScrollReveal';
 import Seo from '../components/Seo';
@@ -67,7 +67,13 @@ export default function ProjectDetail() {
                 )}
               </div>
             </div>
-            <img src={p.thumbnail} alt={`${p.title} preview`} />
+            <ProjectImage
+              src={p.thumbnail}
+              alt={`${p.title} preview`}
+              title={p.title}
+              category={p.category}
+              variant="detail"
+            />
           </div>
         </ScrollReveal>
       </section>
