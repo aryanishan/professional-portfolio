@@ -7,7 +7,7 @@ import {
   SiDocker, SiJenkins, SiNginx, SiGit, SiGithub, SiLinux,
   SiLeetcode,
 } from 'react-icons/si';
-import { Code2, BarChart3, BrainCircuit, Cloud, Database, Zap } from 'lucide-react';
+import { Code2, BarChart3, BrainCircuit, Cloud, Database, Zap, Monitor, Network, Boxes } from 'lucide-react';
 
 const iconMap = {
   SiPython, SiCplusplus, SiJavascript, SiTypescript, SiGo,
@@ -18,7 +18,7 @@ const iconMap = {
   SiDocker, SiJenkins, SiNginx, SiGit, SiGithub, SiLinux,
   SiLeetcode,
   // Lucide fallbacks
-  BarChart3, BrainCircuit, Cloud, Database, Zap,
+  BarChart3, BrainCircuit, Cloud, Database, Zap, Monitor, Network, Boxes,
 };
 
 export default function SkillIcon({ skill, size = 24, className = '' }) {
