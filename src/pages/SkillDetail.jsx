@@ -1,7 +1,7 @@
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, ChevronRight } from 'lucide-react';
 import { skills, getProjectsForSkill, getSkill } from '../data/portfolio';
-import { Tag, Eyebrow } from '../components/UI';
+import { Tag, Eyebrow, ProjectImage } from '../components/UI';
 import SkillIcon from '../components/SkillIcon';
 import ScrollReveal from '../components/ScrollReveal';
 import Seo from '../components/Seo';
@@ -72,7 +72,12 @@ export default function SkillDetail() {
             <div className="usage-list">
               {projectUsages.map(({ project, detail }) => (
                 <Link to={`/projects/${project.slug}`} key={project.slug} className="usage-item">
-                  <img src={project.thumbnail} alt="" />
+                  <ProjectImage
+                    src={project.thumbnail}
+                    alt={`${project.title} thumbnail`}
+                    title={project.title}
+                    variant="thumb"
+                  />
                   <div>
                     <Eyebrow>{project.title}</Eyebrow>
                     <p>{detail}</p>
