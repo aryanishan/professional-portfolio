@@ -24,7 +24,7 @@ export const nav = [
 
 // ─── Stats ──────────────────────────────────────────────────────────────────
 export const stats = [
-  { value: '6', label: 'Projects' },
+  { value: '8', label: 'Projects' },
   { value: '2', label: 'Certifications' },
   { value: '1000+', label: 'Problems Solved' },
 ];
@@ -391,6 +391,146 @@ export const projects = [
     liveUrl: 'https://travel-companion-project-1.onrender.com',
     date: '',
   },
+  {
+    id: 'scratchpen',
+    slug: 'scratchpen',
+    title: 'ScratchPen (WriteBox)',
+    category: 'Full Stack',
+    tagline: 'An offline-first creative workspace, PDF annotator, and teaching platform.',
+    description:
+      'An offline-first creative workspace and teaching platform featuring Rich Notes, Quick Whiteboard, Two-Page Book Writer, and a continuous-scroll Teacher PDF Annotator with Dexie IndexedDB and Google Drive sync.',
+    thumbnail: '/scratchpen-1.png',
+    screenshots: [],
+    technologies: [
+      'Next.js 16',
+      'React 19',
+      'TypeScript',
+      'Tailwind CSS v4',
+      'TipTap',
+      'HTML5 Canvas',
+      'PDF.js',
+      'Dexie (IndexedDB)',
+      'Supabase',
+      'Google Drive API',
+    ],
+    distribution: [
+      { name: 'Next.js 16 / React 19', value: 28, color: '#0D3B2E' },
+      { name: 'TypeScript', value: 22, color: '#2C2C28' },
+      { name: 'Canvas / PDF.js / TipTap', value: 24, color: '#6B8E7B' },
+      { name: 'Dexie (IndexedDB)', value: 14, color: '#A8C4B4' },
+      { name: 'Supabase / Google Drive API', value: 12, color: '#D4E5DC' },
+    ],
+    overview:
+      'Built an offline-first creative workspace and teaching platform featuring four dedicated modes—Rich Notes (/notes), Quick Whiteboard (/draw), Two-Page Book Writer (/book), and Teacher PDF Annotator (/pdf)—with a TipTap block editor supporting custom tables, checklists, embedded sketches, collections, sticky notes, and an integrated Rough Work scratchpad.',
+    problem:
+      'Educators, students, and writers often juggle fragmented note-taking tools, whiteboards, and PDF viewers that lack offline-first reliability, crisp high-zoom canvas annotation, and seamless cloud backup.',
+    solution:
+      'Combined a custom TipTap block editor, an IntersectionObserver-virtualized 3-layer offscreen double-buffered HTML5 Canvas PDF annotator, and 6 Dexie v5 IndexedDB stores with Supabase authentication/middleware and Next.js REST API routes for Google Drive OAuth and incremental cloud sync.',
+    features: [
+      'Four dedicated workspace modes: Rich Notes (/notes), Quick Whiteboard (/draw), Two-Page Book Writer (/book), and Teacher PDF Annotator (/pdf)',
+      'TipTap block editor supporting custom tables, checklists, embedded sketches, collections, sticky notes, and an integrated Rough Work scratchpad',
+      'Continuous-scroll PDF Annotator using PDF.js and IntersectionObserver virtualization',
+      '3-layer offscreen double-buffered HTML5 Canvas rendering supporting crisp zoom up to 1000%',
+      'Freehand marker/shape tools, live laser pointer, PNG page export, PDF text extraction, and page-synced explanation and rough-work sidebar',
+      'IndexedDB persistence across 6 Dexie v5 stores for full offline-first reliability',
+      'Supabase authentication and middleware paired with Next.js REST API routes (/api/google-drive/*) for Google Drive OAuth and incremental cloud sync',
+      'Client-side PDF and PNG export workflows',
+    ],
+    techStack: {
+      Frontend: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS v4', 'TipTap', 'HTML5 Canvas', 'PDF.js'],
+      'Backend & Auth': ['Next.js API Routes', 'Supabase Auth & Middleware', 'Google Drive API (OAuth)'],
+      'Local Storage': ['Dexie v5 (IndexedDB)'],
+    },
+    architecture: [
+      'Next.js 16 App Router (4 Workspace Modes)',
+      'TipTap Block Editor & 3-Layer Offscreen HTML5 Canvas + PDF.js',
+      'Dexie v5 IndexedDB (6 Local Stores)',
+      'Supabase Auth & Middleware',
+      'Next.js /api/google-drive/* OAuth & Incremental Sync',
+    ],
+    challenges: [
+      'Maintaining crisp rendering up to 1000% zoom on continuous-scroll PDFs via IntersectionObserver virtualization and 3-layer double-buffered offscreen canvases',
+      'Coordinating offline-first state across 6 Dexie v5 IndexedDB stores with incremental Google Drive OAuth cloud synchronization',
+    ],
+    learnings: [
+      'High-performance HTML5 Canvas double-buffering and PDF.js viewport virtualization',
+      'Architecting offline-first local storage with Dexie v5 alongside Supabase auth and Google Drive cloud sync',
+    ],
+    githubUrl: 'https://github.com/aryanishan',
+    liveUrl: '',
+    date: "Sep '26 – Dec '26",
+  },
+  {
+    id: 'studyshelf',
+    slug: 'studyshelf',
+    title: 'StudyShelf (Lecturer)',
+    category: 'Full Stack',
+    tagline: 'A distraction-free YouTube learning workspace with course sequencing and analytics.',
+    description:
+      'A distraction-free YouTube learning workspace in React 18 and Vite 5 with drag-and-drop Learning Ladder sequencing, YouTube Data API v3 ingestion, watch-time tracking, and TiDB Cloud MySQL sync.',
+    thumbnail: '/studyshelf-1.png',
+    screenshots: [],
+    technologies: [
+      'React 18',
+      'Vite 5',
+      'React Router 6',
+      'Tailwind CSS 3',
+      'Node.js',
+      'Express 4',
+      'MySQL (TiDB Cloud)',
+      'JWT',
+      'bcryptjs',
+      'YouTube Data API v3',
+      'YouTube IFrame API',
+    ],
+    distribution: [
+      { name: 'React 18 / Vite 5 / Tailwind', value: 30, color: '#0D3B2E' },
+      { name: 'YouTube Data & IFrame APIs', value: 25, color: '#2C2C28' },
+      { name: 'Node.js / Express 4', value: 20, color: '#6B8E7B' },
+      { name: 'MySQL (TiDB Cloud)', value: 15, color: '#A8C4B4' },
+      { name: 'JWT / bcryptjs / Sync Queue', value: 10, color: '#D4E5DC' },
+    ],
+    overview:
+      'Built a distraction-free YouTube learning workspace in React 18 and Vite 5 with a neo-brutalist light/dark UI featuring multi-view navigation (Home, My Playlists, Favorites, Notes, Progress, Settings), HTML5 drag-and-drop Learning Ladder course sequencing, Ctrl/Cmd+K global search, and keyword-based topic classification.',
+    problem:
+      'Learners following educational playlists on YouTube face algorithmic distractions, unorganized lecture sequences, lost watch progress, and scattered study notes.',
+    solution:
+      'Engineered paginated YouTube Data API v3 ingestion paired with a dedicated 16:9 YouTube IFrame Player (/player), local-first localStorage persistence using a serialized Promise sync queue, and a TLS-secured Express 4 + TiDB Cloud MySQL backend.',
+    features: [
+      'Neo-brutalist light/dark UI with multi-view navigation (Home, My Playlists, Favorites, Notes, Progress, Settings)',
+      'HTML5 drag-and-drop Learning Ladder course sequencing, Ctrl/Cmd+K global search, and keyword-based topic classification',
+      'Paginated YouTube Data API v3 ingestion (>50 lectures with playlist, watch, short URL, and raw ID parsing)',
+      'Dedicated 16:9 lecture player (/player) powered by the YouTube IFrame Player API with per-second watch-time tracking and completion toggles',
+      'Course progress analytics and lecture-keyed notes aggregated into a global notebook',
+      'Local-first persistence in browser localStorage with a serialized Promise sync queue',
+      'Express 4 REST API (/api/auth/register, /api/auth/login, /api/data) with 12-round bcryptjs password hashing and 7-day JWT bearer auth',
+      'TLS-secured mysql2 connection pooling against TiDB Cloud MySQL, deployed on Vercel and Render',
+    ],
+    techStack: {
+      Frontend: ['React 18', 'Vite 5', 'React Router 6', 'Tailwind CSS 3', 'YouTube IFrame API'],
+      Backend: ['Node.js', 'Express 4', 'JWT', 'bcryptjs', 'YouTube Data API v3'],
+      Database: ['MySQL (TiDB Cloud)', 'mysql2'],
+      Deployment: ['Vercel', 'Render'],
+    },
+    architecture: [
+      'React 18 + Vite 5 + React Router 6 UI',
+      'YouTube Data API v3 Ingestion & IFrame Player (/player)',
+      'localStorage + Serialized Promise Sync Queue',
+      'Express 4 REST API (JWT + 12-round bcryptjs)',
+      'TLS-secured mysql2 Pool → TiDB Cloud MySQL',
+    ],
+    challenges: [
+      'Handling paginated YouTube Data API v3 ingestion for >50 lectures across playlist, watch, short URL, and raw ID inputs',
+      'Preventing out-of-order writes between local-first localStorage state and remote TiDB MySQL sync via a serialized Promise sync queue',
+    ],
+    learnings: [
+      'Building resilient local-first synchronization queues with instant UI responsiveness',
+      'Hardening Express 4 APIs with 12-round bcryptjs hashing, 7-day JWTs, and TLS-pooled TiDB Cloud MySQL',
+    ],
+    githubUrl: 'https://github.com/aryanishan',
+    liveUrl: '',
+    date: "Oct '26 – Nov '26",
+  },
 ];
 
 // ─── Certifications ─────────────────────────────────────────────────────────
@@ -486,6 +626,7 @@ export const skills = [
       usage('algonotes', 'Supported as a Judge0 execution language for DSA problem solving.'),
       usage('skill-gap-analyzer', 'Used across the full-stack application logic.'),
       usage('spam-sms-detector', 'Built the interactive frontend interface for spam prediction.'),
+      usage('studyshelf', 'Built the React workspace client, serialized Promise sync queue, and Express 4 REST backend.'),
     ],
   },
   {
@@ -499,6 +640,7 @@ export const skills = [
     usages: [
       usage('algonotes', 'Used across the full stack for type-safe frontend components and backend API routes.'),
       usage('skill-gap-analyzer', 'Used for type-safe component props, API responses, and evaluation logic.'),
+      usage('scratchpen', 'Typed the four workspace modes, TipTap extensions, 3-layer Canvas engine, and Dexie IndexedDB schemas.'),
     ],
   },
   {
@@ -511,6 +653,7 @@ export const skills = [
     concepts: ['Queries', 'Joins', 'Indexing', 'Aggregations', 'Subqueries', 'Transactions'],
     usages: [
       usage('algonotes', 'Used for PostgreSQL queries via Prisma ORM for data modeling and migrations.'),
+      usage('studyshelf', 'Queried TiDB Cloud MySQL tables for user authentication and synced workspace records via mysql2.'),
     ],
   },
 
@@ -529,6 +672,8 @@ export const skills = [
       usage('hackforge', 'Built interactive organizer and participant dashboards for creating and tracking hackathons.'),
       usage('creator-connect', 'Built a responsive interface with reusable components for discovering creators and managing collaborations.'),
       usage('travel-companion', 'Designed an interactive frontend for exploring destinations and organizing travel plans.'),
+      usage('scratchpen', 'Built interactive workspace modes, editor surfaces, and live PDF annotation controls with React 19.'),
+      usage('studyshelf', 'Built the multi-view learning workspace, drag-and-drop Learning Ladder, and 16:9 lecture player in React 18.'),
     ],
   },
   {
@@ -541,6 +686,7 @@ export const skills = [
     concepts: ['App Router', 'Server Components', 'SSR', 'ISR', 'Middleware', 'API Routes', 'MDX'],
     usages: [
       usage('algonotes', 'Built the full frontend using Next.js 15 App Router with server components and MDX-authored topic guides.'),
+      usage('scratchpen', 'Built the Next.js 16 offline-first workspace and /api/google-drive/* routes for Google Drive OAuth and incremental cloud sync.'),
     ],
   },
   {
@@ -557,6 +703,57 @@ export const skills = [
       usage('hackforge', 'Styled the hackathon management and participant collaboration UI.'),
       usage('creator-connect', 'Styled reusable UI components for responsive creator discovery and collaboration views.'),
       usage('travel-companion', 'Styled the responsive destination explorer and trip planning interface.'),
+      usage('scratchpen', 'Styled all four creative and teaching workspace modes with Tailwind CSS v4.'),
+      usage('studyshelf', 'Designed the neo-brutalist light/dark learning interface using Tailwind CSS 3.'),
+    ],
+  },
+  {
+    slug: 'react-router',
+    name: 'React Router',
+    icon: 'SiReactrouter',
+    iconColor: '#CA4245',
+    category: 'Frontend Development',
+    description: 'Declarative client-side routing library for multi-view React single-page applications.',
+    concepts: ['Nested routes', 'Dynamic params', 'Navigation guards', 'URL state', 'Code splitting'],
+    usages: [
+      usage('skill-gap-analyzer', 'Managed client-side dashboard navigation across assessment and roadmap views.'),
+      usage('studyshelf', 'Powered multi-view navigation across Home, Playlists, Favorites, Notes, Progress, Settings, and /player with React Router 6.'),
+    ],
+  },
+  {
+    slug: 'tiptap',
+    name: 'TipTap',
+    icon: 'PenTool',
+    iconColor: '#0D3B2E',
+    category: 'Frontend Development',
+    description: 'Headless rich-text block editor framework for building extensible document and note-taking experiences.',
+    concepts: ['Block editor', 'Custom tables', 'Checklists', 'Embedded sketches', 'Sticky notes', 'Extensions'],
+    usages: [
+      usage('scratchpen', 'Powered the Rich Notes, Book Writer, and Rough Work editors with custom tables, checklists, embedded sketches, collections, and sticky notes.'),
+    ],
+  },
+  {
+    slug: 'html5-canvas',
+    name: 'HTML5 Canvas',
+    icon: 'SiHtml5',
+    iconColor: '#E34F26',
+    category: 'Frontend Development',
+    description: 'Low-level 2D graphics API for high-performance drawing, offscreen buffering, and interactive annotations.',
+    concepts: ['Offscreen double-buffering', '3-layer rendering', 'Freehand drawing', 'Shape tools', 'High-DPI zoom', 'PNG export'],
+    usages: [
+      usage('scratchpen', 'Engineered 3-layer offscreen double-buffered rendering for Quick Whiteboard and Teacher PDF Annotator supporting crisp zoom up to 1000%.'),
+    ],
+  },
+  {
+    slug: 'pdfjs',
+    name: 'PDF.js',
+    icon: 'FileText',
+    iconColor: '#D93831',
+    category: 'Frontend Development',
+    description: 'Client-side PDF parsing and rendering library for interactive document viewers and text extraction.',
+    concepts: ['Continuous scroll', 'IntersectionObserver virtualization', 'Text extraction', 'Page-synced rendering', 'Zoom scaling'],
+    usages: [
+      usage('scratchpen', 'Powered continuous-scroll PDF annotation with IntersectionObserver virtualization, PDF text extraction, and page-synced sidebars.'),
     ],
   },
   {
@@ -581,6 +778,7 @@ export const skills = [
     concepts: ['HMR', 'ESM', 'Code splitting', 'Plugin ecosystem', 'Build optimization'],
     usages: [
       usage('skill-gap-analyzer', 'Used as the build tool for fast development and optimized production builds.'),
+      usage('studyshelf', 'Configured Vite 5 for fast development and production builds deployed to Vercel.'),
     ],
   },
 
@@ -599,6 +797,7 @@ export const skills = [
       usage('hackforge', 'Powered backend services handling authentication, hackathons, and registrations.'),
       usage('creator-connect', 'Built server-side APIs managing creator profiles, requests, and interactions.'),
       usage('travel-companion', 'Implemented backend services for user data, destinations, and trip management.'),
+      usage('studyshelf', 'Powered the Express 4 API server, TiDB Cloud MySQL connection pool, and YouTube ingestion backend.'),
     ],
   },
   {
@@ -615,6 +814,7 @@ export const skills = [
       usage('hackforge', 'Built REST API routes for hackathon management, authentication, and participant tracking.'),
       usage('creator-connect', 'Created RESTful API endpoints for user profiles, creator details, and collaboration requests.'),
       usage('travel-companion', 'Implemented REST API routes handling destinations, user data, and trip organization.'),
+      usage('studyshelf', 'Built Express 4 REST routes (/api/auth/register, /api/auth/login, /api/data) with JWT auth and bcryptjs hashing.'),
     ],
   },
   {
@@ -652,6 +852,46 @@ export const skills = [
       usage('hackforge', 'Designed REST APIs managing authentication, hackathon details, registrations, and platform data.'),
       usage('creator-connect', 'Built RESTful APIs connecting creators and brands across profiles and partnership requests.'),
       usage('travel-companion', 'Implemented REST APIs supporting destination browsing and centralized trip planning.'),
+      usage('scratchpen', 'Implemented Next.js REST API routes (/api/google-drive/*) for OAuth and incremental cloud sync.'),
+      usage('studyshelf', 'Built authenticated REST endpoints (/api/auth/*, /api/data) and paginated YouTube Data API v3 ingestion.'),
+    ],
+  },
+  {
+    slug: 'jwt',
+    name: 'JWT & Auth Security',
+    icon: 'SiJsonwebtokens',
+    iconColor: '#000000',
+    category: 'Backend & APIs',
+    description: 'Stateless JSON Web Token authentication and bcrypt password hashing for securing REST APIs.',
+    concepts: ['JWT Bearer tokens', 'bcryptjs hashing', 'Auth middleware', 'Token expiration', 'Route protection'],
+    usages: [
+      usage('algonotes', 'Secured problem submissions and user progress endpoints with JWT authentication.'),
+      usage('skill-gap-analyzer', 'Protected career readiness and assessment routes with JWT middleware.'),
+      usage('studyshelf', 'Implemented 7-day JWT bearer authentication paired with 12-round bcryptjs password hashing.'),
+    ],
+  },
+  {
+    slug: 'google-drive-api',
+    name: 'Google Drive API',
+    icon: 'SiGoogledrive',
+    iconColor: '#4285F4',
+    category: 'Backend & APIs',
+    description: 'Cloud storage integration using Google OAuth 2.0 and Drive APIs for automated file backup and sync.',
+    concepts: ['OAuth 2.0', 'Incremental sync', 'File metadata', 'REST routes', 'Token refresh'],
+    usages: [
+      usage('scratchpen', 'Integrated Google Drive OAuth and incremental cloud sync via Next.js /api/google-drive/* API routes.'),
+    ],
+  },
+  {
+    slug: 'youtube-api',
+    name: 'YouTube Data & IFrame APIs',
+    icon: 'SiYoutube',
+    iconColor: '#FF0000',
+    category: 'Backend & APIs',
+    description: 'YouTube Data API v3 for playlist ingestion and YouTube IFrame Player API for embedded playback telemetry.',
+    concepts: ['Paginated ingestion', 'URL/ID parsing', 'IFrame Player API', 'Watch-time tracking', 'Metadata sync'],
+    usages: [
+      usage('studyshelf', 'Engineered paginated YouTube Data API v3 ingestion (>50 lectures) and a custom 16:9 YouTube IFrame player with per-second watch-time tracking.'),
     ],
   },
 
@@ -689,9 +929,35 @@ export const skills = [
     icon: 'SiMysql',
     iconColor: '#4479A1',
     category: 'Databases',
-    description: 'Relational database management system for structured data storage and querying.',
-    concepts: ['SQL queries', 'Joins', 'Indexing', 'Data modeling', 'Stored procedures'],
-    usages: [],
+    description: 'Relational database management system (including TiDB Cloud) for structured data storage and querying.',
+    concepts: ['SQL queries', 'Joins', 'Indexing', 'Connection pooling', 'TLS connections', 'TiDB Cloud'],
+    usages: [
+      usage('studyshelf', 'Stored user accounts and synced learning workspace data in TiDB Cloud MySQL using TLS-secured mysql2 connection pooling.'),
+    ],
+  },
+  {
+    slug: 'dexie-indexeddb',
+    name: 'Dexie (IndexedDB)',
+    icon: 'HardDrive',
+    iconColor: '#0D3B2E',
+    category: 'Databases',
+    description: 'IndexedDB wrapper for building fast, offline-first browser storage with structured schemas and reactive queries.',
+    concepts: ['IndexedDB stores', 'Schema versioning', 'Offline-first persistence', 'Local transactions', 'Cloud sync'],
+    usages: [
+      usage('scratchpen', 'Implemented offline-first persistence across 6 Dexie v5 IndexedDB stores for notes, sketches, books, and PDF annotations.'),
+    ],
+  },
+  {
+    slug: 'supabase',
+    name: 'Supabase',
+    icon: 'SiSupabase',
+    iconColor: '#3FCF8E',
+    category: 'Databases',
+    description: 'Open-source Backend-as-a-Service offering PostgreSQL, authentication, and Next.js session middleware.',
+    concepts: ['Authentication', 'Middleware', 'Session management', 'PostgreSQL', 'Security policies'],
+    usages: [
+      usage('scratchpen', 'Integrated Supabase authentication and middleware for secure user sessions alongside local Dexie storage.'),
+    ],
   },
   {
     slug: 'redis',
@@ -804,6 +1070,8 @@ export const skills = [
       usage('algonotes', 'Version control throughout development.'),
       usage('skill-gap-analyzer', 'Version control for all code changes and feature branches.'),
       usage('spam-sms-detector', 'Version-controlling the ML pipeline and API code.'),
+      usage('scratchpen', 'Version control for workspace modes, canvas engine, and sync routes.'),
+      usage('studyshelf', 'Version control across the React frontend and Express/TiDB backend.'),
     ],
   },
   {
@@ -818,6 +1086,34 @@ export const skills = [
       usage('algonotes', 'Primary code hosting and collaboration platform.'),
       usage('skill-gap-analyzer', 'Hosting the project repository.'),
       usage('spam-sms-detector', 'Hosting the ML project repository.'),
+      usage('scratchpen', 'Hosting the ScratchPen (WriteBox) source repository.'),
+      usage('studyshelf', 'Hosting the StudyShelf (Lecturer) full-stack repository.'),
+    ],
+  },
+  {
+    slug: 'vercel',
+    name: 'Vercel',
+    icon: 'SiVercel',
+    iconColor: '#000000',
+    category: 'Cloud & DevOps',
+    description: 'Cloud deployment platform optimized for React, Vite, and Next.js frontend applications.',
+    concepts: ['Edge network', 'Preview deployments', 'SPA rewrites', 'Environment variables', 'CI/CD'],
+    usages: [
+      usage('studyshelf', 'Deployed the React 18 + Vite 5 learning workspace frontend on Vercel.'),
+    ],
+  },
+  {
+    slug: 'render',
+    name: 'Render',
+    icon: 'SiRender',
+    iconColor: '#46E3B7',
+    category: 'Cloud & DevOps',
+    description: 'Cloud application hosting platform for Node.js/Express APIs and Python backend services.',
+    concepts: ['Web services', 'Auto-deploy', 'Environment secrets', 'HTTPS', 'Backend hosting'],
+    usages: [
+      usage('spam-sms-detector', 'Hosted the live Flask spam prediction web service.'),
+      usage('travel-companion', 'Hosted the live Travel Companion full-stack deployment.'),
+      usage('studyshelf', 'Deployed the Express 4 REST API connected to TiDB Cloud MySQL.'),
     ],
   },
   {
