@@ -1,24 +1,30 @@
 import {
   SiPython, SiCplusplus, SiJavascript, SiTypescript, SiGo,
-  SiReact, SiNextdotjs, SiTailwindcss,
+  SiReact, SiReactrouter, SiNextdotjs, SiTailwindcss, SiHtml5,
   SiNodedotjs, SiExpress, SiDjango, SiFastapi, SiOpenapiinitiative,
-  SiPostgresql, SiMongodb, SiMysql, SiRedis, SiPrisma,
+  SiJsonwebtokens, SiGoogledrive, SiYoutube,
+  SiPostgresql, SiMongodb, SiMysql, SiRedis, SiPrisma, SiSupabase,
   SiScikitlearn, SiPandas,
-  SiDocker, SiJenkins, SiNginx, SiGit, SiGithub, SiLinux,
+  SiDocker, SiJenkins, SiNginx, SiGit, SiGithub, SiLinux, SiVercel, SiRender,
   SiLeetcode,
 } from 'react-icons/si';
-import { Code2, BarChart3, BrainCircuit, Cloud, Database, Zap, Monitor, Network, Boxes } from 'lucide-react';
+import {
+  Code2, BarChart3, BrainCircuit, Cloud, Database, Zap,
+  Monitor, Network, Boxes, PenTool, FileText, HardDrive,
+} from 'lucide-react';
 
 const iconMap = {
   SiPython, SiCplusplus, SiJavascript, SiTypescript, SiGo,
-  SiReact, SiNextdotjs, SiTailwindcss,
+  SiReact, SiReactrouter, SiNextdotjs, SiTailwindcss, SiHtml5,
   SiNodedotjs, SiExpress, SiDjango, SiFastapi, SiOpenapiinitiative,
-  SiPostgresql, SiMongodb, SiMysql, SiRedis, SiPrisma,
+  SiJsonwebtokens, SiGoogledrive, SiYoutube,
+  SiPostgresql, SiMongodb, SiMysql, SiRedis, SiPrisma, SiSupabase,
   SiScikitlearn, SiPandas,
-  SiDocker, SiJenkins, SiNginx, SiGit, SiGithub, SiLinux,
+  SiDocker, SiJenkins, SiNginx, SiGit, SiGithub, SiLinux, SiVercel, SiRender,
   SiLeetcode,
   // Lucide fallbacks
-  BarChart3, BrainCircuit, Cloud, Database, Zap, Monitor, Network, Boxes,
+  BarChart3, BrainCircuit, Cloud, Database, Zap,
+  Monitor, Network, Boxes, PenTool, FileText, HardDrive,
 };
 
 export default function SkillIcon({ skill, size = 24, className = '' }) {
