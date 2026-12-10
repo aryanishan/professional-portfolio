@@ -1,5 +1,5 @@
 import { GraduationCap, MapPin, Target, BookOpen } from 'lucide-react';
-import { profile, stats, education, achievements, softSkills } from '../data/portfolio';
+import { profile, stats, education, training, achievements, softSkills } from '../data/portfolio';
 import { Tag, Eyebrow, Button } from '../components/UI';
 import ScrollReveal from '../components/ScrollReveal';
 import Seo from '../components/Seo';
@@ -58,6 +58,28 @@ export default function About() {
                   )}
                   <small>
                     <MapPin size={12} style={{ display: 'inline', verticalAlign: -1 }} /> {e.location} · {e.period}
+                  </small>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      </ScrollReveal>
+
+      {/* ── Training ── */}
+      <ScrollReveal>
+        <section>
+          <h2>Training</h2>
+          <div className="education-list">
+            {training.map((t, i) => (
+              <div className="info-card" key={i}>
+                <BookOpen />
+                <div>
+                  <h3>{t.title}</h3>
+                  <p>{t.organization}</p>
+                  <p>{t.summary}</p>
+                  <small>
+                    <MapPin size={12} style={{ display: 'inline', verticalAlign: -1 }} /> {t.location} · {t.period}
                   </small>
                 </div>
               </div>
