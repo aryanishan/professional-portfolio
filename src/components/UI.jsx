@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronRight, ArrowRight } from 'lucide-react';
-import ScrollReveal from './ScrollReveal';
+import { ChevronRight, ArrowRight, ArrowUpRight } from 'lucide-react';
+import ScrollReveal, { SpotlightCard } from './ScrollReveal';
 
 /* ── Reusable UI atoms ─────────────────────────────────────────────────────── */
 
@@ -61,20 +61,27 @@ export function SectionIntro({ eyebrow, title, children, action }) {
   );
 }
 
-export function ProjectCard({ item }) {
+export function ProjectCard({ item, index }) {
+  const num = typeof index === 'number' ? String(index + 1).padStart(2, '0') : null;
   return (
-    <ScrollReveal>
-      <article className="card project-card">
-        <ProjectImage
-          src={item.thumbnail}
-          alt={`${item.title} preview`}
-          title={item.title}
-          category={item.category}
-          loading="lazy"
-          variant="card"
-        />
+    <ScrollReveal delay={(index || 0) % 3 * 0.08}>
+      <SpotlightCard className="card project-card">
+        <div className="card-media">
+          <ProjectImage
+            src={item.thumbnail}
+            alt={`${item.title} preview`}
+            title={item.title}
+            category={item.category}
+            loading="lazy"
+            variant="card"
+          />
+          {num && <span className="card-index">{num}</span>}
+        </div>
         <div className="card-content">
-          <Eyebrow>{item.category}</Eyebrow>
+          <div className="card-meta">
+            <Eyebrow>{item.category}</Eyebrow>
+            {item.date && <span className="card-date">{item.date}</span>}
+          </div>
           <h3>{item.title}</h3>
           <p>{item.description}</p>
           <div className="tags">
@@ -83,10 +90,10 @@ export function ProjectCard({ item }) {
             ))}
           </div>
           <Link className="text-link" to={`/projects/${item.slug}`}>
-            View details <ChevronRight size={16} />
+            View case study <ArrowUpRight size={15} />
           </Link>
         </div>
-      </article>
+      </SpotlightCard>
     </ScrollReveal>
   );
 }
@@ -94,8 +101,17 @@ export function ProjectCard({ item }) {
 export function CertificateCard({ item }) {
   return (
     <ScrollReveal>
-      <article className="card certificate-card">
-        <img src={item.image} alt={`${item.name} certificate`} loading="lazy" />
+      <SpotlightCard className="card certificate-card">
+        <div className="card-media">
+          <ProjectImage
+            src={item.image}
+            alt={`${item.name} certificate`}
+            title={item.name}
+            category={item.organization}
+            loading="lazy"
+            variant="card"
+          />
+        </div>
         <div className="card-content">
           <Eyebrow>{item.category}</Eyebrow>
           <h3>{item.name}</h3>
@@ -104,7 +120,7 @@ export function CertificateCard({ item }) {
             View details <ChevronRight size={16} />
           </Link>
         </div>
-      </article>
+      </SpotlightCard>
     </ScrollReveal>
   );
 }
@@ -115,9 +131,9 @@ export function CheckList({ items }) {
       {items.map((x) => (
         <li key={x}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M20 6 9 17l-5-5"/>
+            <path d="M20 6 9 17l-5-5" />
           </svg>
-          {x}
+          <span>{x}</span>
         </li>
       ))}
     </ul>
