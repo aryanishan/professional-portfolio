@@ -43,7 +43,13 @@ export default function CertificationDetail() {
               )}
             </div>
             <a href={c.image} target="_blank" rel="noopener noreferrer">
-              <img src={c.image} alt={`${c.name} certificate`} />
+              <ProjectImage
+                src={c.image}
+                alt={`${c.name} certificate`}
+                title={c.name}
+                category={c.organization}
+                variant="detail"
+              />
             </a>
           </div>
         </ScrollReveal>
