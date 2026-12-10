@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { certifications } from '../data/portfolio';
 import { SectionIntro, CertificateCard } from '../components/UI';
 import ScrollReveal from '../components/ScrollReveal';
@@ -16,14 +17,25 @@ export default function Certifications() {
       <Seo title="Certifications" description="Certification portfolio of Aryan Gupta." />
       <section className="page-head">
         <ScrollReveal>
-          <SectionIntro eyebrow="My credentials" title="Certifications">
-            A record of completed technical learning milestones.
+          <SectionIntro eyebrow="Credentials" title="Certifications">
+            A record of completed technical certifications and learning milestones.
           </SectionIntro>
         </ScrollReveal>
         <div className="filter-list">
           {filters.map((x) => (
-            <button className={filter === x ? 'selected' : ''} key={x} onClick={() => setFilter(x)}>
-              {x}
+            <button
+              className={`filter-btn ${filter === x ? 'selected' : ''}`}
+              key={x}
+              onClick={() => setFilter(x)}
+            >
+              {filter === x && (
+                <motion.span
+                  layoutId="certs-filter-pill"
+                  className="filter-pill-bg"
+                  transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                />
+              )}
+              <span className="filter-btn-text">{x}</span>
             </button>
           ))}
         </div>
