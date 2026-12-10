@@ -25,7 +25,7 @@ export const nav = [
 // ─── Stats ──────────────────────────────────────────────────────────────────
 export const stats = [
   { value: '8', label: 'Projects' },
-  { value: '2', label: 'Certifications' },
+  { value: '3', label: 'Certifications' },
   { value: '1000+', label: 'Problems Solved' },
 ];
 
@@ -536,11 +536,30 @@ export const projects = [
 // ─── Certifications ─────────────────────────────────────────────────────────
 export const certifications = [
   {
+    id: 'nptel-cloud-computing',
+    slug: 'nptel-cloud-computing',
+    name: 'Cloud Computing (Elite)',
+    organization: 'NPTEL, IIT Kharagpur',
+    issueDate: 'Jul – Oct 2026',
+    category: 'Cloud & DevOps',
+    image: '/nptel-cloud-computing.png',
+    credentialId: '',
+    verificationUrl: '',
+    learningOutcomes: [
+      'Cloud architecture, virtualization, and service delivery models (IaaS, PaaS, SaaS)',
+      'Cloud resource management, scheduling, and distributed storage systems',
+      'Scalability, fault tolerance, SLA management, and cloud security fundamentals',
+      'Earned Elite certification standing from NPTEL (IIT Kharagpur)',
+    ],
+    skills: ['Cloud Computing', 'Virtualization', 'Distributed Systems', 'Cloud Security'],
+    relatedProjects: ['hackforge'],
+  },
+  {
     id: 'oracle-ai-foundation',
     slug: 'oracle-ai-foundation',
     name: 'Oracle AI Foundation Associate',
     organization: 'Oracle',
-    issueDate: '2026',
+    issueDate: 'Jun 2026',
     category: 'Data Science & AI/ML',
     image: '/oracle-ai-foundation.png',
     credentialId: '',
@@ -559,7 +578,7 @@ export const certifications = [
     slug: 'oracle-data-platform',
     name: 'Oracle Data Platform Associate',
     organization: 'Oracle',
-    issueDate: '2026',
+    issueDate: 'Jun 2026',
     category: 'Cloud & DevOps',
     image: '/oracle-data-platform.png',
     credentialId: '',
@@ -818,6 +837,18 @@ export const skills = [
     ],
   },
   {
+    slug: 'flask',
+    name: 'Flask',
+    icon: 'SiFlask',
+    iconColor: '#000000',
+    category: 'Backend & APIs',
+    description: 'Lightweight Python web framework used for serving ML models and building RESTful APIs.',
+    concepts: ['REST APIs', 'Model serving', 'Routing', 'JSON responses', 'Jinja2'],
+    usages: [
+      usage('spam-sms-detector', 'Built the Flask REST API serving real-time TF-IDF + Naive Bayes spam classification predictions.'),
+    ],
+  },
+  {
     slug: 'django',
     name: 'Django',
     icon: 'SiDjango',
@@ -1018,6 +1049,16 @@ export const skills = [
     usages: [
       usage('spam-sms-detector', 'Used for data loading, cleaning, and preprocessing of the SMS dataset.'),
     ],
+  },
+  {
+    slug: 'power-bi',
+    name: 'Power BI',
+    icon: 'BarChart3',
+    iconColor: '#F2C811',
+    category: 'AI / ML & NLP',
+    description: 'Business intelligence tool used for structured data analysis, DAX modeling, and interactive reporting.',
+    concepts: ['DAX', 'Data modeling', 'Dashboards', 'Visual analytics', 'SQL reporting'],
+    usages: [],
   },
 
   // ═══ Cloud & DevOps ═══
@@ -1222,13 +1263,25 @@ export const softSkills = [
   'Collaboration',
 ];
 
+// ─── Training ───────────────────────────────────────────────────────────────
+export const training = [
+  {
+    title: 'Data Science Course',
+    organization: 'Lovely Professional University (skill development)',
+    location: 'Punjab, India',
+    period: 'Jun 2025 – Jul 2025',
+    summary:
+      'Built end-to-end ML pipelines (data cleaning → feature engineering → model training → evaluation) in Python using scikit-learn; applied MySQL and Power BI (DAX) for structured data analysis and reporting.',
+  },
+];
+
 // ─── Education ──────────────────────────────────────────────────────────────
 export const education = [
   {
     institution: 'Lovely Professional University',
     degree: 'Bachelor of Technology',
     field: 'Computer Science and Engineering (Data Science)',
-    score: 'CGPA: 6.74',
+    score: 'CGPA: 6.72',
     location: 'Phagwara, Punjab',
     period: "Aug '23 – Present",
     coursework: 'Data Structures & Algorithms, Operating Systems, Computer Networks, DBMS, OOP, Software Engineering',
