@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
-  ArrowLeft, ArrowRight, Github, ExternalLink, ChevronRight, CheckCircle2,
+  ArrowLeft, ArrowRight, Github, ExternalLink, ChevronRight, X,
 } from 'lucide-react';
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer, Legend } from 'recharts';
 import { projects, getSkillsForProject } from '../data/portfolio';
@@ -9,6 +10,8 @@ import { Tag, Eyebrow, CheckList, ProjectImage } from '../components/UI';
 import SkillIcon from '../components/SkillIcon';
 import ScrollReveal from '../components/ScrollReveal';
 import Seo from '../components/Seo';
+
+const CHART_PALETTE = ['#E4E4E7', '#A1A1AA', '#6B8E7B', '#52525B', '#3F3F46'];
 
 function NotFound() {
   return (
@@ -23,10 +26,17 @@ function NotFound() {
 const CustomTooltip = ({ active, payload }) => {
   if (active && payload && payload.length) {
     return (
-      <div style={{
-        background: 'var(--paper)', border: '1px solid var(--line)', borderRadius: 8, padding: '8px 14px',
-        boxShadow: '0 4px 16px rgba(13,59,46,.08)', fontSize: 13, color: 'var(--ink)',
-      }}>
+      <div
+        style={{
+          background: 'var(--paper)',
+          border: '1px solid var(--line)',
+          borderRadius: 8,
+          padding: '8px 14px',
+          boxShadow: 'var(--shadow)',
+          fontSize: 13,
+          color: 'var(--ink)',
+        }}
+      >
         <strong>{payload[0].name}</strong>: {payload[0].value}%
       </div>
     );
@@ -36,6 +46,7 @@ const CustomTooltip = ({ active, payload }) => {
 
 export default function ProjectDetail() {
   const { slug } = useParams();
+  const [lightbox, setLightbox] = useState(null);
   const p = projects.find((x) => x.slug === slug);
   if (!p) return <NotFound />;
 
@@ -53,7 +64,10 @@ export default function ProjectDetail() {
         <ScrollReveal>
           <div className="detail-hero">
             <div>
-              <Eyebrow>{p.category}</Eyebrow>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+                <Eyebrow>{p.category}</Eyebrow>
+                {p.date && <span className="card-date">{p.date}</span>}
+              </div>
               <h1>{p.title}</h1>
               <p className="lead">{p.tagline}</p>
               <div className="link-row">
@@ -85,12 +99,44 @@ export default function ProjectDetail() {
             <h2>Screenshots</h2>
             <div className="screenshot-gallery">
               {p.screenshots.map((src, idx) => (
-                <img key={idx} src={src} alt={`${p.title} screenshot ${idx + 1}`} loading="lazy" />
+                <img
+                  key={idx}
+                  src={src}
+                  alt={`${p.title} screenshot ${idx + 1}`}
+                  loading="lazy"
+                  onClick={() => setLightbox(src)}
+                />
               ))}
             </div>
           </section>
         </ScrollReveal>
       )}
+
+      {/* ── Lightbox Modal ── */}
+      <AnimatePresence>
+        {lightbox && (
+          <motion.div
+            className="lightbox"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setLightbox(null)}
+          >
+            <button className="lightbox-close" aria-label="Close preview" onClick={() => setLightbox(null)}>
+              <X size={20} />
+            </button>
+            <motion.img
+              src={lightbox}
+              alt={`${p.title} fullscreen preview`}
+              initial={{ scale: 0.94, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.94, opacity: 0 }}
+              transition={{ duration: 0.22 }}
+              onClick={(e) => e.stopPropagation()}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* ── Overview + Tech sidebar ── */}
       <ScrollReveal>
@@ -110,7 +156,7 @@ export default function ProjectDetail() {
             {p.techStack ? (
               Object.entries(p.techStack).map(([group, techs]) => (
                 <div key={group} style={{ marginBottom: 12 }}>
-                  <small style={{ color: 'var(--muted)', fontWeight: 700, fontSize: 11 }}>{group}</small>
+                  <small className="side-group-label">{group}</small>
                   <div className="tags">
                     {techs.map((x) => <Tag key={x}>{x}</Tag>)}
                   </div>
@@ -147,15 +193,16 @@ export default function ProjectDetail() {
                   data={p.distribution}
                   cx="50%"
                   cy="50%"
-                  innerRadius={60}
+                  innerRadius={62}
                   outerRadius={110}
                   paddingAngle={3}
                   dataKey="value"
                   nameKey="name"
-                  stroke="none"
+                  stroke="var(--paper)"
+                  strokeWidth={2}
                 >
                   {p.distribution.map((entry, idx) => (
-                    <Cell key={idx} fill={entry.color} />
+                    <Cell key={idx} fill={CHART_PALETTE[idx % CHART_PALETTE.length]} />
                   ))}
                 </Pie>
                 <Tooltip content={<CustomTooltip />} />
@@ -184,7 +231,7 @@ export default function ProjectDetail() {
           <div className="workflow">
             {p.architecture.map((step, idx) => (
               <div key={step}>
-                <span>{idx + 1}</span>
+                <span>{String(idx + 1).padStart(2, '0')}</span>
                 {step}
               </div>
             ))}
@@ -226,10 +273,10 @@ export default function ProjectDetail() {
       {/* ── Pager ── */}
       <div className="pager">
         {prev && (
-          <Link to={`/projects/${prev.slug}`}><ArrowLeft /> {prev.title}</Link>
+          <Link to={`/projects/${prev.slug}`}><ArrowLeft size={15} /> {prev.title}</Link>
         )}
         {next && (
-          <Link to={`/projects/${next.slug}`} style={{ marginLeft: 'auto' }}>{next.title} <ArrowRight /></Link>
+          <Link to={`/projects/${next.slug}`} style={{ marginLeft: 'auto' }}>{next.title} <ArrowRight size={15} /></Link>
         )}
       </div>
     </>
